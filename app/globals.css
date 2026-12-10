@@ -1,0 +1,40 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+/* Theme tokens (R G B). Change the orange here. */
+/* FarmLink theme tokens (R G B) */
+:root { --page: 246 248 246; --surface: 255 255 255; --ink: 24 38 30; --mint: 232 245 233; --sage: 214 236 217; --leaf: 31 133 62; --deep: 13 79 44; --side: 13 79 44; --orange: 245 130 32; }
+.dark { --page: 18 22 20; --surface: 30 37 33; --ink: 238 244 240; --mint: 44 56 48; --sage: 44 56 48; --leaf: 52 168 90; --deep: 187 247 208; --side: 9 48 28; --orange: 245 130 32; }
+body { @apply bg-page text-ink font-body; }
+h1,h2,h3 { @apply font-head; }
+html[lang="si"] body, html[lang="si"] h1, html[lang="si"] h2, html[lang="si"] h3 { font-family: var(--font-si), sans-serif; }
+:focus-visible { outline: 2px solid rgb(var(--leaf)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+@keyframes shine { to { background-position: 200% center; } }
+.fade-up { animation: fadeUp .6s ease both; }
+.floaty { animation: floaty 5s ease-in-out infinite; }
+.lift { transition: transform .2s, box-shadow .2s; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,.15); }
+.gradient-text { background: linear-gradient(90deg, #fde047, #fb923c, #fde047); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 4s linear infinite; }
+/* FarmLink buttons + cards */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium cursor-pointer transition;
+  background: rgb(var(--leaf));
+  color: white;
+}
+.btn:hover { opacity: 0.9; }
+.btn.ghost {
+  background: rgb(var(--mint));
+  color: rgb(var(--ink));
+}
+.card {
+  background: rgb(var(--surface));
+  @apply rounded-xl shadow p-4;
+  border: 1px solid rgb(var(--sage));
+}
+.grid2 {
+  @apply grid gap-4 md:grid-cols-2;
+}
+.muted {
+  @apply text-sm opacity-70;
+}

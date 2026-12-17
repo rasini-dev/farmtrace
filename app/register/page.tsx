@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import Logo from "@/components/Logo";
 import { api } from "@/lib/api";
+import { geocodeLocation } from "@/lib/geocode";
 import { bgImage, DISTRICTS, img } from "@/lib/mock";
 const inp = "mt-1 w-full rounded-lg border border-black/10 px-3 py-2";
 export default function Register() {
@@ -13,7 +14,8 @@ export default function Register() {
     e.preventDefault(); setErr("");
     if (!f.location) return setErr("Select your location."); if (!/^\S+@\S+\.\S+$/.test(f.email)) return setErr("Enter a valid email address."); if (!/^[0-9+\s-]{9,15}$/.test(f.phone)) return setErr("Enter a valid phone number (9 to 15 digits)."); if (f.password.length < 8) return setErr("Password must be at least 8 characters.");
     const fullAddress = `${f.addressNo ? `No ${f.addressNo}, ` : ""}${f.street}, ${f.location}`;
-    setBusy(true); const [lat, lng] = DISTRICTS[f.location];
+    setBusy(true); const [lat, lng] = (await geocodeLocation(`${f.street}, ${f.location}`).catch(() => null)) ?? DISTRICTS[f.location];
+    console.log("GEOCODE", f.street, f.location, lat, lng);
     try {
       const res = await api<{ token?: string; message?: string; user: { id: number; name: string } }>("/register", { method: "POST", body: JSON.stringify({ name: f.name, phone: f.phone, email: f.email, business: f.business, address: fullAddress, district: f.location, addressNo: f.addressNo, street: f.street, lat, lng, password: f.password, password_confirmation: f.password, role }) });
       if (!res.token) { setDone(res.message ?? "Registration received. An admin will approve your account."); setBusy(false); return; } const token = res.token; localStorage.setItem("ft_token", token); localStorage.setItem("ft_role", role); localStorage.setItem("ft_profile", JSON.stringify({ id: res.user.id, name: res.user.name, phone: f.phone, business: f.business, address: fullAddress })); window.location.assign(`/${role}`);

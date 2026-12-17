@@ -17,6 +17,7 @@ export default function RetailerOrders() {
   useEffect(() => {
     getOrders().then((res: any) => {
       const list = res.data || res || [];
+      console.log("ORDER DATA:", JSON.stringify(list[0], null, 2));
       const mapped = list.map((o: any) => {
         const f: any = o.farmer || o.produce?.farmer || o.request?.produce?.farmer || {};
         let bank: any = {};
@@ -48,7 +49,7 @@ export default function RetailerOrders() {
           accountNumber: accountNumber,
           accountHolder: accountHolder,
           phone: f?.phone || f?.phone_number || bank.phone || "",
-          farmLocation: f?.location || f?.address || f?.city || f?.district || "",
+          farmLocation: o.product?.farm_lat && o.product?.farm_lng ? o.product.farm_lat + "," + o.product.farm_lng : f?.location || f?.address || f?.city || f?.district || "",
         };
       });
       setRows(mapped);
@@ -190,7 +191,7 @@ export default function RetailerOrders() {
       </div>
       <p className="text-sm mb-2"><b>Current Status:</b> {trackOrder.status} | <b>Payment:</b> {trackOrder.payStatus}</p>
       <h4 className="font-bold mb-2">Farm Location</h4>
-      <iframe title="Farm Map" className="w-full h-64 rounded border" src={"https://maps.google.com/maps?q=" + encodeURIComponent(trackOrder.farmLocation || trackOrder.farm + " farm Sri Lanka") + "&z=13&output=embed"} />
+            {trackOrder.farmLocation ? <iframe title="Farm Map" className="w-full h-64 rounded border" src={"https://maps.google.com/maps?q=" + encodeURIComponent(trackOrder.farmLocation ) + "&z=13&output=embed"} /> : <p className="text-sm text-gray-500">Farmer has not added a location yet.</p>}
       <p className="text-xs text-gray-500 mt-1">{trackOrder.farmLocation || trackOrder.farm}</p>
       <button className="mt-4 bg-leaf text-white px-4 py-2 rounded w-full" onClick={() => setTrackOrder(null)}>Close</button>
     </div>

@@ -17,6 +17,6 @@ export async function getOrders() {
 export async function getMyOrders() {
   return api("/orders?mine=1");
 }
-export const payOrder = (id: number) => api("/orders" + id + "/pay", {method: "POST"});
+export const payOrder = (id: number) => api("/orders/" + id + "/pay", {method: "POST"});
 
 
